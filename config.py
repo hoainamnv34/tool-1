@@ -37,8 +37,11 @@ class Config:
 
         # 1688 settings
         self.BASE_URL = environ.get('BASE_URL', 'https://www.1688.com')
-        self.WAIT_TIMEOUT = int(environ.get('WAIT_TIMEOUT', '10'))
-        self.PAGE_LOAD_TIMEOUT = int(environ.get('PAGE_LOAD_TIMEOUT', '30'))
+        
+        # Timeout settings (increased for heavy pages)
+        self.PAGE_LOAD_TIMEOUT = int(os.getenv('PAGE_LOAD_TIMEOUT', '120'))  # 2 minutes
+        self.WAIT_TIMEOUT = int(os.getenv('WAIT_TIMEOUT', '30'))
+        self.SCRIPT_TIMEOUT = int(os.getenv('SCRIPT_TIMEOUT', '60'))  # 1 minute
 
         # Input settings
         self.INPUT_DIR = os.path.join(base_dir, "data", "input")
