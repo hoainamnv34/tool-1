@@ -1,0 +1,12 @@
+# 1. Tạo virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# 2. Cài đặt dependencies
+pip install -r requirements.txt
+
+# 3. Chạy crawler
+python main.py -k "手机壳" -p 2 -f csv
+
+# Hoặc xem các ví dụ
+python examples.py
